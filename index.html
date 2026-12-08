@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Everett | A Boutique Hotel in Winnsboro, South Carolina, Est. 1861</title>
+<meta name="description" content="Hotel Everett, a southern boutique hotel in Winnsboro, South Carolina. Sixteen unique rooms in a house built in 1861, split between the Main House and the Carriage House. Book your stay in one form.">
+<meta property="og:title" content="Hotel Everett | A Boutique Hotel in Winnsboro, South Carolina">
+<meta property="og:description" content="Sixteen unique rooms in a house built in 1861. Main House suites named for the people who shaped Winnsboro, and Carriage House suites with full kitchens for longer stays.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1200&q=80">
+<meta name="theme-color" content="#33261E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2333261E'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F7F1E6' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F1E6; --card:#FFFDF7; --ink:#33261E; --ink-soft:#4A3B30;
+  --muted:#7A6E62; --accent:#5E7E96; --accent-dark:#45647A; --accent-soft:#E4EAF0;
+  --line:rgba(51,38,30,.18); --line-strong:rgba(51,38,30,.38);
+  --radius:14px; --radius-sm:8px;
+  --shadow:0 10px 30px rgba(51,38,30,.09), 0 2px 6px rgba(51,38,30,.05);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.display{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.col{max-width:680px;margin:0 auto}
+.kicker{font-family:'Source Serif 4',serif;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-dark)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#F7F1E6;border:1px solid var(--ink);border-radius:999px;padding:13px 26px;font:600 15px 'Source Serif 4',serif;cursor:pointer;text-decoration:none;transition:transform 150ms ease-out,box-shadow 150ms ease-out;position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left 450ms ease-out}
+.btn:hover::after{left:130%}
+.btn:active:not(:disabled){transform:scale(.96)}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.small{padding:9px 18px;font-size:14px}
+/* Masthead */
+.masthead{border-bottom:2px solid var(--ink);padding:18px 0 0}
+.mast-top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted);letter-spacing:.06em}
+.mast-top b{color:var(--ink)}
+.wordmark{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(52px,9vw,96px);line-height:1;text-align:center;letter-spacing:.04em;margin:10px 0 2px}
+.wordmark a{text-decoration:none}
+.tagline{text-align:center;font-style:italic;font-size:17px;color:var(--muted);padding-bottom:14px}
+header{position:sticky;top:0;z-index:60;background:rgba(247,241,230,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{font-size:14px;font-weight:600;text-decoration:none;color:var(--ink-soft);letter-spacing:.04em}
+.nav-links a:hover{color:var(--accent-dark)}
+.menu-btn{display:none;background:none;border:1px solid var(--line-strong);border-radius:8px;padding:8px 12px;font:600 14px 'Source Serif 4',serif;cursor:pointer;color:var(--ink)}
+.mobile-menu{display:none;border-top:1px solid var(--line);padding:12px 20px 16px}
+.mobile-menu a{display:block;padding:9px 0;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+.mobile-menu.open{display:block}
+/* Hero crossfade */
+.hero{position:relative;height:min(78vh,640px);min-height:420px;overflow:hidden}
+.hero .slide{position:absolute;inset:0;opacity:0;animation:crossfade 16s ease-in-out infinite}
+.hero .slide:nth-child(2){animation-delay:8s}
+.hero .slide img{width:100%;height:100%;object-fit:cover}
+@keyframes crossfade{0%{opacity:0}6%{opacity:1}50%{opacity:1}56%{opacity:0}100%{opacity:0}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(51,38,30,.72),rgba(51,38,30,.08) 55%);display:flex;align-items:flex-end}
+.hero-copy{color:#F7F1E6;padding:0 20px 44px;max-width:1180px;margin:0 auto;width:100%}
+.hero-copy h1{font-size:clamp(40px,6vw,72px);color:#F7F1E6;max-width:14ch}
+.hero-copy p{font-size:18px;max-width:56ch;margin-top:12px;color:#EFE7D8}
+.hero-copy .cta-row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero-copy .btn{background:#F7F1E6;color:var(--ink);border-color:#F7F1E6}
+.hero-copy .btn.ghost{background:transparent;color:#F7F1E6;border-color:#F7F1E6}
+.float-badge{position:absolute;top:20px;right:20px;z-index:3;background:var(--accent);color:#fff;font-family:'Source Serif 4',serif;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:10px 16px;box-shadow:0 10px 26px rgba(0,0,0,.3);animation:floaty 3.8s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+/* Ticker */
+.ticker{background:var(--ink);color:#F7F1E6;overflow:hidden;padding:10px 0;white-space:nowrap}
+.ticker-track{display:inline-block;animation:marquee 32s linear infinite;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.ticker-track b{color:#A9C3D4;font-weight:600}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* Sections */
+section{padding:64px 0 8px}
+.sec-num{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--accent-dark);letter-spacing:.2em}
+.sec-title{font-size:clamp(34px,4.4vw,50px);margin:8px 0 18px}
+.dropcap::first-letter{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:700;line-height:.85;float:left;padding:6px 10px 0 0;color:var(--accent-dark)}
+.col p{margin-bottom:16px}
+.pullquote{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,32px);font-style:italic;line-height:1.3;color:var(--accent-dark);border-left:3px solid var(--accent);padding:4px 0 4px 22px;margin:28px 0}
+.pullquote cite{display:block;font-family:'Source Serif 4',serif;font-style:normal;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+/* Full-bleed breakout */
+.breakout{margin:36px 0}
+.breakout img{width:100%;height:420px;object-fit:cover;outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px}
+.breakout figcaption{font-size:13.5px;color:var(--muted);padding-top:10px;font-style:italic}
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:30px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);text-align:center}
+.stat .num{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:700;line-height:1;color:var(--accent-dark)}
+.stat p{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+/* Rooms table */
+.table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin:26px 0}
+table{width:100%;border-collapse:collapse;min-width:680px;font-size:15px}
+caption{text-align:left;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;padding:18px 20px 6px}
+th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 20px;border-bottom:2px solid var(--ink)}
+td{padding:15px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700}
+td .rate{color:var(--accent-dark);font-weight:600;white-space:nowrap}
+tbody tr{transition:background 150ms ease-out}
+tbody tr:hover{background:var(--accent-soft)}
+/* Room stories */
+.stories{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}
+.story{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.story h3{font-size:24px}
+.story .beds{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark);margin:4px 0 10px}
+.story p{font-size:15px;color:var(--ink-soft)}
+/* Amenities */
+.amenities{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.amenity{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 20px;font-size:15px}
+.amenity b{display:block;font-family:'Cormorant Garamond',serif;font-size:19px;margin-bottom:2px}
+/* Booking */
+.booking{background:var(--ink);color:#F7F1E6;border-radius:var(--radius);padding:34px;margin:40px 0}
+.booking h2{color:#F7F1E6;font-size:clamp(30px,4vw,42px);margin:8px 0 6px}
+.booking .sub{color:#CFC8BA;font-size:15.5px;margin-bottom:24px;max-width:60ch}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:span 2}
+.field label{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#CFC8BA}
+.field input,.field select,.field textarea{border:1px solid rgba(247,241,230,.4);border-radius:10px;padding:12px 14px;font:400 15px 'Source Serif 4',serif;background:#FFFDF7;color:var(--ink);width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.summary{margin-top:18px;background:rgba(247,241,230,.08);border:1px solid rgba(247,241,230,.25);border-radius:var(--radius-sm);padding:16px 18px;font-size:15px}
+.summary h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#A9C3D4;margin-bottom:8px}
+.summary .row{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.summary .row b{font-weight:600}
+.summary .ref{color:#A9C3D4;font-weight:700}
+.confirm{display:none;margin-top:18px;background:#EAF3E4;color:#2C4A22;border:1px solid #9DBE8C;border-radius:var(--radius-sm);padding:16px 18px;font-size:15px}
+.confirm.show{display:block}
+/* FAQ */
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);margin-bottom:10px;overflow:hidden}
+.faq-q{width:100%;background:none;border:none;text-align:left;padding:18px 20px;font:600 16px 'Source Serif 4',serif;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-q .plus{font-size:22px;color:var(--accent-dark);transition:transform 300ms cubic-bezier(.2,0,0,1)}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows 300ms cubic-bezier(.2,0,0,1)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a-inner{overflow:hidden}
+.faq-a p{padding:0 20px 18px;font-size:15px;color:var(--ink-soft)}
+/* Visit + footer */
+.visit{padding:56px 0 64px}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.visit .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.visit .card.dark{background:var(--ink);color:#F7F1E6;border-color:var(--ink)}
+.visit .card h3{font-size:26px;margin-bottom:10px}
+.visit .card p{font-size:15.5px;color:var(--ink-soft)}
+.visit .card.dark p{color:#CFC8BA}
+.visit .card a{color:var(--accent-dark);font-weight:600}
+.visit .card.dark a{color:#A9C3D4}
+footer{background:var(--ink);color:#CFC8BA;padding:36px 0 26px;font-size:14px}
+footer .foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer h4{font-family:'Cormorant Garamond',serif;color:#F7F1E6;font-size:22px;margin-bottom:8px}
+footer a{color:#F7F1E6}
+.credit{margin-top:26px;padding-top:18px;border-top:1px solid rgba(247,241,230,.2);color:#9A9384}
+/* Floating contact */
+.float-btn{position:fixed;right:20px;bottom:20px;z-index:70;width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.28);text-decoration:none;transition:transform 150ms ease-out}
+.float-btn:active{transform:scale(.96)}
+.float-btn svg{width:26px;height:26px}
+/* Reveal */
+.reveal{opacity:0}
+@media (hover:hover){
+  .btn:hover{box-shadow:var(--shadow)}
+  .nav-links a:hover{color:var(--accent-dark)}
+}
+@media (max-width:900px){
+  .nav-links,.nav-cta{display:none}
+  .menu-btn{display:block}
+  .stories{grid-template-columns:1fr}
+  .amenities{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .visit-grid{grid-template-columns:1fr}
+  .breakout img{height:280px}
+}
+@media (max-width:560px){
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:span 1}
+  .amenities{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .mast-top span:nth-child(2){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero .slide{opacity:1}
+  .hero .slide:nth-child(2){display:none}
+  .reveal{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="masthead">
+  <div class="wrap">
+    <div class="mast-top">
+      <span><b>Winnsboro, South Carolina</b></span>
+      <span>Vol. I &middot; No. 16 &middot; Sixteen Rooms</span>
+      <span><b>Est. 1861</b></span>
+    </div>
+    <h1 class="wordmark"><a href="#top">Hotel Everett</a></h1>
+    <p class="tagline">A southern boutique hotel in the heart of Winnsboro</p>
+  </div>
+</div>
+<header>
+  <div class="wrap nav">
+    <span style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:22px">Hotel Everett</span>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#house">The House</a>
+      <a href="#rooms">The Rooms</a>
+      <a href="#carriage">Carriage House</a>
+      <a href="#dining">Dining</a>
+      <a href="#book">Book Your Stay</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn small accent" href="#book">Book Your Stay</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#house">The House</a>
+    <a href="#rooms">The Rooms</a>
+    <a href="#carriage">Carriage House</a>
+    <a href="#dining">Dining</a>
+    <a href="#book">Book Your Stay</a>
+    <a href="#visit">Visit</a>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="slide"><img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1600&q=80" alt="Historic hotel building at dusk, illustrative photo"></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80" alt="Hotel terrace and gardens in warm light, illustrative photo"></div>
+  <span class="float-badge">Built 1861 &middot; 16 Rooms</span>
+  <div class="hero-overlay">
+    <div class="hero-copy">
+      <h1>History, kept. Comfort, added.</h1>
+      <p>Step inside our storied boutique hotel, where antique furnishings, rich character and modern touches come together. Every detail honors the town's heritage, and every room tells a story.</p>
+      <div class="cta-row">
+        <a class="btn" href="#book">Book Your Stay</a>
+        <a class="btn ghost" href="#rooms">See the sixteen rooms</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span>Main House <b>&middot;</b> Carriage House <b>&middot;</b> Carlisle&rsquo;s Restaurant <b>&middot;</b> Continental Breakfast <b>&middot;</b> Walking Trails <b>&middot;</b> Concierge <b>&middot;</b> 300 Acres <b>&middot;</b>&nbsp;</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="house" class="reveal">
+    <div class="col">
+      <span class="sec-num">01 &middot; The House</span>
+      <h2 class="sec-title">A story set on 300 acres</h2>
+      <p class="dropcap">Set on 300 acres in the heart of Winnsboro, Hotel Everett is a place where history quietly lingers in every detail. Originally built in 1861, the property has evolved over time, from private residence to inn to gathering place, each chapter adding to its character and charm.</p>
+      <p>Today, that legacy lives on through thoughtfully preserved architecture, timeless design and a deep connection to the community the house has long served. From thoughtfully curated decor to modern comforts, your stay blends timeless charm, local history and personalized hospitality.</p>
+      <blockquote class="pullquote">&ldquo;Discover the elegance and warmth of Hotel Everett, a southern boutique hotel in the heart of Winnsboro, SC.&rdquo;<cite>Hotel Everett</cite></blockquote>
+      <div class="stats" aria-label="Hotel Everett in numbers">
+        <div class="stat"><div class="num"><span class="count" data-target="16">0</span></div><p>Unique rooms across the Main House and Carriage House</p></div>
+        <div class="stat"><div class="num"><span class="count" data-target="300">0</span></div><p>Acres of historic grounds in the heart of Winnsboro</p></div>
+        <div class="stat"><div class="num"><span class="count" data-target="8">0</span></div><p>Named suites in the Main House, each with its own story</p></div>
+        <div class="stat"><div class="num"><span class="count" data-target="8">0</span></div><p>Suites in the Carriage House, each with a full kitchen</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rooms" class="reveal">
+    <div class="col">
+      <span class="sec-num">02 &middot; The Rooms</span>
+      <h2 class="sec-title">Sixteen rooms, sixteen stories</h2>
+      <p class="dropcap">Beautifully appointed rooms feature timeless antique furnishings, luxurious linens and endless character. Every detail is thoughtfully curated to honor the hotel's historic charm while providing the comfort and ease you expect from a modern stay.</p>
+      <p>Each Main House suite is named for a person who shaped Winnsboro. Choose a room by its story, then book it in the form at the end of this issue.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>The rooms, at a glance</caption>
+        <thead>
+          <tr><th scope="col">Room</th><th scope="col">House</th><th scope="col">Beds</th><th scope="col">Notes</th><th scope="col">Rate</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Cornwallis Suite</b></td><td>Main House</td><td>2 Queens</td><td>Guest Room 1, private bath</td><td class="rate">Confirm price by email</td></tr>
+          <tr><td><b>McMaster Suite</b></td><td>Main House</td><td>2 Queens</td><td>Guest Room 2, fireplace</td><td class="rate">Confirm price by email</td></tr>
+          <tr><td><b>Ollever Suite</b></td><td>Main House</td><td>King</td><td>Guest Room 3, adjoining room with Ladd</td><td class="rate">Confirm price by email</td></tr>
+          <tr><td><b>Ladd Suite</b></td><td>Main House</td><td>2 Queens</td><td>Guest Room 4, adjoining room with Ollever</td><td class="rate">Confirm price by email</td></tr>
+          <tr><td><b>Miller Suite</b></td><td>Main House</td><td>King</td><td>Guest Room 5</td><td class="rate">Confirm price by email</td></tr>
+          <tr><td><b>Winn Suite</b></td><td>Main House</td><td>King</td><td>Guest Room 6</td><td class="rate">Confirm price by email</td></tr>
+          <tr><td><b>Dubose Suite</b></td><td>Main House</td><td>2 Queens</td><td>Guest Room 7, private bath</td><td class="rate">Confirm price by email</td></tr>
+          <tr><td><b>McCreight Suite</b></td><td>Main House</td><td>King</td><td>Guest Room 8, private bath</td><td class="rate">Confirm price by email</td></tr>
+          <tr><td><b>Carriage House, King Suite</b></td><td>Carriage House</td><td>King</td><td>Four suites, living room, full kitchen</td><td class="rate">Confirm price by email</td></tr>
+          <tr><td><b>Carriage House, Two-Queen Suite</b></td><td>Carriage House</td><td>2 Queens</td><td>Four suites, living room, full kitchen</td><td class="rate">Confirm price by email</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="stories">
+      <article class="story reveal">
+        <h3>Cornwallis Suite</h3>
+        <p class="beds">2 Queens &middot; Main House</p>
+        <p>Retreat to timeless comfort in a room with two plush queen beds and a private bath. Just blocks away, General Cornwallis established his winter headquarters in the 1780s, a reminder of Winnsboro's deep historical roots.</p>
+      </article>
+      <article class="story reveal">
+        <h3>McMaster Suite</h3>
+        <p class="beds">2 Queens &middot; Fireplace &middot; Main House</p>
+        <p>Named for the McMaster family, one of Winnsboro's most influential. Quay Williford McMaster, the town's longest-serving mayor, led Winnsboro for 30 years, guiding its growth and modernization.</p>
+      </article>
+      <article class="story reveal">
+        <h3>Ollever Suite</h3>
+        <p class="beds">King &middot; Adjoining Ladd &middot; Main House</p>
+        <p>Named in honor of Elijah Ollever, Fairfield County's Civil War-era sheriff, who protected the county's precious records from Union forces during the civil war.</p>
+      </article>
+      <article class="story reveal">
+        <h3>Ladd Suite</h3>
+        <p class="beds">2 Queens &middot; Adjoining Ollever &middot; Main House</p>
+        <p>Honoring Catherine Stratton Ladd, a pioneering 19th-century educator and writer who founded the Winnsboro Female Institute and promoted arts and literature long before public education took root.</p>
+      </article>
+      <article class="story reveal">
+        <h3>Miller Suite</h3>
+        <p class="beds">King &middot; Main House</p>
+        <p>Named for Kelly Miller, the distinguished scholar and Winnsboro native who became one of the most influential Black intellectuals of his time, the first Black student admitted to Johns Hopkins University and later a dean.</p>
+      </article>
+      <article class="story reveal">
+        <h3>Winn Suite</h3>
+        <p class="beds">King &middot; Main House</p>
+        <p>Honoring General Richard Winn, a Revolutionary War hero who settled in Fairfield County before the Revolution, served in the U.S. House of Representatives, and helped shape the early foundation of Winnsboro.</p>
+      </article>
+      <article class="story reveal">
+        <h3>Dubose Suite</h3>
+        <p class="beds">2 Queens &middot; Main House</p>
+        <p>Honoring William Porcher DuBose, a distinguished priest and theologian from Winnsboro, whose faith, teaching and leadership left a lasting mark on the community and region.</p>
+      </article>
+      <article class="story reveal">
+        <h3>McCreight Suite</h3>
+        <p class="beds">King &middot; Main House</p>
+        <p>Named for Colonel William McCreight, an early Winnsboro settler and longtime town mayor, who commissioned Winnsboro's iconic town clock, importing its works from Alsace, France.</p>
+      </article>
+    </div>
+    <figure class="breakout reveal">
+      <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=1600&q=80" alt="Hotel bedroom with wooden headboard and white linens, illustrative photo" loading="lazy">
+      <figcaption>Rooms are classically designed, with antique furnishings and modern comforts. Photo is illustrative.</figcaption>
+    </figure>
+  </section>
+
+  <section id="carriage" class="reveal">
+    <div class="col">
+      <span class="sec-num">03 &middot; The Carriage House</span>
+      <h2 class="sec-title">Stay a little longer</h2>
+      <p class="dropcap">Experience the perfect blend of historic charm and modern comfort in our Carriage House, designed for guests seeking a longer stay in Winnsboro. Extended business stays, family getaways or corporate travelers seeking a home away from home, while enjoying the charm of historic Hotel Everett.</p>
+      <p>Four spacious king-bed suites and four comfortable two-queen-bed suites, each with a private bath, a cozy living room and a fully equipped kitchen with a stove, dishwasher, microwave and refrigerator. Flexible arrangements are available: choose between a two-bedroom with single queen beds per room or a one-bedroom with a king bed, depending on your needs.</p>
+      <p>Please note: continental breakfast is not included in Carriage House units, and a minimum stay may apply for extended bookings. Contact the reservation team for special requests or longer-term arrangements.</p>
+    </div>
+    <figure class="breakout reveal">
+      <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1600&q=80" alt="Bright hotel suite with a sitting area, illustrative photo" loading="lazy">
+      <figcaption>Every Carriage House suite has a fully furnished living area, a kitchen and a flat-screen TV. Photo is illustrative.</figcaption>
+    </figure>
+  </section>
+
+  <section id="dining" class="reveal">
+    <div class="col">
+      <span class="sec-num">04 &middot; Dining and comfort</span>
+      <h2 class="sec-title">Thoughtful details, effortless comfort</h2>
+      <p class="dropcap">At Carlisle's, dining is thoughtfully crafted, combining elevated flavors, timeless atmosphere and effortless hospitality. Continental breakfast is served daily in the solarium for Main House guests.</p>
+    </div>
+    <div class="amenities">
+      <div class="amenity reveal"><b>High-speed Wi-Fi</b>Throughout the property</div>
+      <div class="amenity reveal"><b>Continental breakfast</b>Served daily in the solarium</div>
+      <div class="amenity reveal"><b>Walking trails</b>Across the 300 acre grounds</div>
+      <div class="amenity reveal"><b>Luxury bath amenities</b>In every room</div>
+      <div class="amenity reveal"><b>Daily housekeeping</b>Every day of your stay</div>
+      <div class="amenity reveal"><b>Concierge assistance</b>Dining, attractions and local recommendations</div>
+      <div class="amenity reveal"><b>Restaurant and lounge</b>On site at Carlisle's</div>
+      <div class="amenity reveal"><b>Events</b>Intimate celebrations and special occasions</div>
+      <div class="amenity reveal"><b>Accessibility</b>Limited ADA compliant rooms, ramp to the Main House</div>
+    </div>
+    <div class="col">
+      <p style="font-size:15px;color:var(--muted)">A note on access: as a historic property, Hotel Everett has limited ADA compliant rooms. There is a ramp to the Main House, but rooms in the Carriage House are accessible by stairs only. There is no elevator and no ramps there.</p>
+    </div>
+  </section>
+
+  <section id="town" class="reveal">
+    <div class="col">
+      <span class="sec-num">05 &middot; Discover Winnsboro</span>
+      <h2 class="sec-title">A town worth slowing down for</h2>
+      <p class="dropcap">Winnsboro, South Carolina offers a charming mix of history, outdoor adventure and small-town ease. From scenic lakes and golf to local museums, shops and seasonal events, there is plenty to explore at a relaxed pace, perfect for a laid-back getaway with a touch of character.</p>
+      <blockquote class="pullquote">&ldquo;A place where historic streets, local culture and Southern charm create an experience worth slowing down for.&rdquo;<cite>Hotel Everett</cite></blockquote>
+    </div>
+    <figure class="breakout reveal">
+      <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=1600&q=80" alt="Hotel room with a view over green grounds, illustrative photo" loading="lazy">
+      <figcaption>Wake up in a house built in 1861, and walk out into a town that still moves at its own pace. Photo is illustrative.</figcaption>
+    </figure>
+  </section>
+
+  <section id="book" class="reveal">
+    <div class="booking">
+      <span class="kicker" style="color:#A9C3D4">06 &middot; Book Your Stay</span>
+      <h2>One form, one email, your stay is requested</h2>
+      <p class="sub">Until now, booking meant choosing between emailing the hotel, calling the hotel, or booking through a separate system. This form sends your request straight to the hotel's inbox, with a booking reference you can quote.</p>
+      <form id="bookForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fRoom">Room</label>
+            <select id="fRoom" required>
+              <option value="Cornwallis Suite (Main House, 2 Queens)">Cornwallis Suite, Main House, 2 Queens</option>
+              <option value="McMaster Suite (Main House, 2 Queens, Fireplace)">McMaster Suite, Main House, 2 Queens, Fireplace</option>
+              <option value="Ollever Suite (Main House, King)">Ollever Suite, Main House, King</option>
+              <option value="Ladd Suite (Main House, 2 Queens)">Ladd Suite, Main House, 2 Queens</option>
+              <option value="Miller Suite (Main House, King)">Miller Suite, Main House, King</option>
+              <option value="Winn Suite (Main House, King)">Winn Suite, Main House, King</option>
+              <option value="Dubose Suite (Main House, 2 Queens)">Dubose Suite, Main House, 2 Queens</option>
+              <option value="McCreight Suite (Main House, King)">McCreight Suite, Main House, King</option>
+              <option value="Carriage House King Suite">Carriage House, King Suite, full kitchen</option>
+              <option value="Carriage House Two-Queen Suite">Carriage House, Two-Queen Suite, full kitchen</option>
+              <option value="No preference">No preference, surprise me</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fGuests">Guests</label>
+            <select id="fGuests" required>
+              <option value="1 guest">1 guest</option>
+              <option value="2 guests" selected>2 guests</option>
+              <option value="3 guests">3 guests</option>
+              <option value="4 guests">4 guests</option>
+              <option value="5 or more guests">5 or more guests</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fCheckin">Check-in date</label>
+            <input type="date" id="fCheckin" required>
+          </div>
+          <div class="field">
+            <label for="fCheckout">Check-out date</label>
+            <input type="date" id="fCheckout" required>
+          </div>
+          <div class="field">
+            <label for="fName">Your name</label>
+            <input type="text" id="fName" placeholder="Full name" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="fEmail">Your email</label>
+            <input type="email" id="fEmail" placeholder="you@example.com" required autocomplete="email">
+          </div>
+          <div class="field full">
+            <label for="fNotes">Requests (optional)</label>
+            <textarea id="fNotes" rows="2" placeholder="Adjoining rooms, a longer stay, an event, anything else?"></textarea>
+          </div>
+        </div>
+        <div class="summary" aria-live="polite">
+          <h4>Your stay summary</h4>
+          <div class="row"><span>Room</span><b id="sRoom">Cornwallis Suite (Main House, 2 Queens)</b></div>
+          <div class="row"><span>Guests</span><b id="sGuests">2 guests</b></div>
+          <div class="row"><span>Stay</span><b id="sStay">Choose your dates</b></div>
+          <div class="row"><span>Rate</span><b>Confirm price by email</b></div>
+          <div class="row"><span>Booking reference</span><b class="ref" id="sRef">HEV-261208-0000</b></div>
+        </div>
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+          <button type="submit" class="btn accent">Send booking request by email</button>
+          <a class="btn ghost" style="color:#F7F1E6;border-color:#F7F1E6" href="tel:+18038011080">Or call 803.801.1080</a>
+        </div>
+        <div class="confirm" id="confirmBox" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="faq" class="reveal">
+    <div class="col">
+      <span class="sec-num">Questions</span>
+      <h2 class="sec-title">Before you book</h2>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">How do I book a stay?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>Use the booking form above. Your request goes straight to the hotel's inbox at info@hoteleverett.com with a booking reference. The hotel confirms your rate and availability by email, or you can call 803.801.1080.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Why is there no rate on the room table?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>The hotel does not publish rates on its own site, so no rate is shown here either. Your rate is confirmed by email when you request a stay, and it depends on your dates and room.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Is breakfast included?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>Continental breakfast is served daily in the solarium for Main House guests. It is not included in Carriage House units.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Can I stay longer than a few nights?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>Yes. The Carriage House was designed for longer stays, with full kitchens and living rooms in every suite. A minimum stay may apply for extended bookings, so mention your dates in the form and the reservation team will advise.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Is the hotel accessible?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>There are limited ADA compliant rooms, and a ramp leads to the Main House. Carriage House rooms are accessible by stairs only, with no elevator and no ramps. Tell the hotel about your needs in the booking form.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit reveal" id="visit">
+    <div class="visit-grid">
+      <div class="card">
+        <span class="kicker">Visit</span>
+        <h3>Find the house</h3>
+        <p><b>601 S Congress Street</b>, Winnsboro, SC 29180.</p>
+        <p style="margin-top:10px">Reservations: <a href="tel:+18038011080">803.801.1080</a><br>Email: <a href="mailto:info@hoteleverett.com">info@hoteleverett.com</a><br>Instagram: <a href="https://www.instagram.com/hoteleverett" target="_blank" rel="noopener">@hoteleverett</a></p>
+      </div>
+      <div class="card dark">
+        <span class="kicker" style="color:#A9C3D4">The promise</span>
+        <h3 style="color:#F7F1E6">Timeless charm, personal hospitality</h3>
+        <p>Antique furnishings, rich character and modern touches, on 300 acres in the heart of Winnsboro. Your stay blends timeless charm, local history and personalized hospitality.</p>
+        <p style="margin-top:12px"><a href="#book">Book your stay</a> and pick a room by its story.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Hotel Everett</h4>
+        <p>A southern boutique hotel in Winnsboro, South Carolina. Est. 1861.</p>
+      </div>
+      <div>
+        <p>601 S Congress St, Winnsboro, SC 29180</p>
+        <p style="margin-top:8px"><a href="tel:+18038011080">803.801.1080</a> &middot; <a href="mailto:info@hoteleverett.com">info@hoteleverett.com</a></p>
+      </div>
+    </div>
+    <p class="credit">Sample website built by Villesage. Photos on this page are illustrative. Rates are confirmed by email.</p>
+  </div>
+</footer>
+
+<a class="float-btn" href="mailto:info@hoteleverett.com?subject=Booking%20enquiry%20-%20Hotel%20Everett" aria-label="Email Hotel Everett">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6L22 7"/></svg>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Ticker: duplicate content for a seamless loop */
+  var track = document.getElementById('tickerTrack');
+  track.innerHTML += track.innerHTML;
+
+  /* Mobile menu */
+  var menuBtn = document.getElementById('menuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', function(){
+    var open = mobileMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.textContent = open ? 'Close' : 'Menu';
+  });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ mobileMenu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.textContent='Menu'; });
+  });
+
+  /* FAQ accordion, one open at a time */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){
+        i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){ item.classList.add('open'); q.setAttribute('aria-expanded','true'); }
+    });
+  });
+
+  /* Booking reference */
+  function makeRef(){
+    var d = new Date();
+    var yymmdd = String(d.getFullYear()).slice(2) + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+    return 'HEV-' + yymmdd + '-' + Math.floor(1000 + Math.random()*9000);
+  }
+  var ref = makeRef();
+  document.getElementById('sRef').textContent = ref;
+
+  /* Dates: no past dates, checkout after check-in */
+  var checkin = document.getElementById('fCheckin');
+  var checkout = document.getElementById('fCheckout');
+  var today = new Date().toISOString().split('T')[0];
+  checkin.min = today; checkout.min = today;
+
+  /* Live summary */
+  var room = document.getElementById('fRoom');
+  var guests = document.getElementById('fGuests');
+  function fmtDate(v){
+    var d = new Date(v + 'T12:00:00');
+    return d.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric', year:'numeric'});
+  }
+  function updateSummary(){
+    document.getElementById('sRoom').textContent = room.value;
+    document.getElementById('sGuests').textContent = guests.value;
+    var stay = 'Choose your dates';
+    if(checkin.value && checkout.value){
+      var nights = Math.round((new Date(checkout.value) - new Date(checkin.value)) / 86400000);
+      if(nights > 0){
+        stay = fmtDate(checkin.value) + ' to ' + fmtDate(checkout.value) + ' (' + nights + (nights === 1 ? ' night' : ' nights') + ')';
+      } else if(nights === 0){
+        stay = 'Check-out must be after check-in';
+      } else {
+        stay = 'Check-out must be after check-in';
+      }
+    } else if(checkin.value){
+      stay = 'From ' + fmtDate(checkin.value) + ', choose a check-out date';
+    }
+    document.getElementById('sStay').textContent = stay;
+  }
+  [room, guests, checkin, checkout].forEach(function(el){ el.addEventListener('change', updateSummary); });
+  checkin.addEventListener('change', function(){
+    if(checkin.value){ checkout.min = checkin.value; }
+  });
+
+  /* Submit: compose email to the hotel */
+  document.getElementById('bookForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var email = document.getElementById('fEmail').value.trim();
+    var nights = null;
+    if(checkin.value && checkout.value){
+      nights = Math.round((new Date(checkout.value) - new Date(checkin.value)) / 86400000);
+    }
+    if(!name || !email || !checkin.value || !checkout.value || !nights || nights < 1){
+      document.getElementById('confirmBox').textContent = 'Please add your name, email and valid check-in and check-out dates so the hotel can confirm your stay.';
+      document.getElementById('confirmBox').classList.add('show');
+      return;
+    }
+    var notes = document.getElementById('fNotes').value.trim();
+    var body = 'Hello Hotel Everett,\n\nI would like to request a stay.\n\n'
+      + 'Room: ' + room.value + '\n'
+      + 'Guests: ' + guests.value + '\n'
+      + 'Check-in: ' + fmtDate(checkin.value) + '\n'
+      + 'Check-out: ' + fmtDate(checkout.value) + ' (' + nights + (nights === 1 ? ' night' : ' nights') + ')\n'
+      + 'Name: ' + name + '\n'
+      + 'Email: ' + email + '\n'
+      + 'Booking reference: ' + ref + (notes ? '\nRequests: ' + notes : '')
+      + '\n\nPlease confirm availability and the rate for these dates.';
+    var box = document.getElementById('confirmBox');
+    box.innerHTML = '<b>Booking request ' + ref + ' ready.</b> Your email app is opening with the request addressed to info@hoteleverett.com. If it does not open, email the hotel directly and quote the reference, or call 803.801.1080.';
+    box.classList.add('show');
+    window.location.href = 'mailto:info@hoteleverett.com?subject=' + encodeURIComponent('Booking request ' + ref + ' - ' + room.value) + '&body=' + encodeURIComponent(body);
+  });
+
+  /* Count-up numbers */
+  function runCount(el){
+    var target = parseInt(el.getAttribute('data-target'), 10);
+    if(reduced){ el.textContent = target; return; }
+    var start = null, dur = 1200;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counted = new WeakSet();
+  var countObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting && !counted.has(en.target)){ counted.add(en.target); runCount(en.target); countObs.unobserve(en.target); }
+    });
+  }, {threshold:.4});
+  document.querySelectorAll('.count').forEach(function(el){ countObs.observe(el); });
+
+  /* Scroll reveals with GSAP, states set in JS only */
+  if(window.gsap && !reduced){
+    gsap.registerPlugin(ScrollTrigger);
+    document.querySelectorAll('.reveal').forEach(function(el, i){
+      gsap.fromTo(el, {opacity:0, y:12}, {
+        opacity:1, y:0, duration:.3, ease:'power2.out', delay:(i % 3) * .1,
+        scrollTrigger:{trigger:el, start:'top 88%', once:true}
+      });
+    });
+    document.querySelectorAll('.breakout img').forEach(function(img){
+      gsap.fromTo(img, {scale:1.08}, {scale:1, ease:'none', scrollTrigger:{trigger:img, start:'top bottom', end:'bottom top', scrub:true}});
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.style.opacity = 1; });
+  }
+})();
+</script>
+</body>
+</html>
